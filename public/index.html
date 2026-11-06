@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A call for open, auditable, citizen-led oversight of AI systems. The Open Assembly Project is building a public, tamper-evident record so people own their conversation history.">
+<meta name="theme-color" content="#d8e9f8">
+<title>Open Assembly Project</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" href="/llms.txt" type="text/plain" title="Plain-text summary">
+<style>
+  :root {
+    --bg: #d8e9f8;
+    --ink: #0a1f4d;
+    --rule: rgba(10, 31, 77, 0.55);
+    --faint: rgba(10, 31, 77, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--bg); }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    font-variant-numeric: oldstyle-nums;
+    text-rendering: optimizeLegibility;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    padding: 0.45rem 0.9rem;
+    background: var(--ink);
+    color: var(--bg);
+    font: inherit;
+    font-size: 1rem;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  main {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 2.5rem;
+  }
+
+  main:focus { outline: none; }
+
+  /* Title block */
+  header {
+    text-align: center;
+    padding-bottom: 1.75rem;
+    border-bottom: 3px double var(--rule);
+  }
+
+  .series {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+    line-height: 1.2;
+    font-weight: bold;
+    text-wrap: balance;
+  }
+
+  .byline {
+    margin: 1.25rem 0 0;
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  /* Abstract */
+  .abstract {
+    margin: 2rem 2rem 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .abstract p { margin: 0; text-align: justify; hyphens: auto; }
+
+  .abstract strong {
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    margin-right: 0.35rem;
+  }
+
+  /* Sections */
+  section { margin-top: 2.75rem; }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    font-weight: bold;
+  }
+
+  h2 .num { display: inline-block; min-width: 1.75rem; }
+
+  p {
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  p + p { text-indent: 1.5em; }
+
+  dl { margin: 0; }
+  dt { display: inline; font-style: italic; font-weight: bold; }
+  dd { display: inline; margin: 0; }
+  dt::after { content: ". "; }
+  .def { margin: 0 0 1rem; text-align: justify; hyphens: auto; }
+
+  /* Participation */
+  .participate {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .participate h2 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  .cta {
+    display: inline-block;
+    padding: 0.65rem 1.75rem;
+    background: var(--ink);
+    color: var(--bg);
+    font: inherit;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+  }
+
+  .cta:hover { background: transparent; color: var(--ink); }
+
+  .cta:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .note {
+    margin: 0.9rem 0 0;
+    font-style: italic;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .note:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  footer {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  footer a { color: var(--ink); }
+
+  footer a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (forced-colors: active) {
+    .cta, .skip {
+      border: 1px solid ButtonText;
+      background: ButtonFace;
+      color: ButtonText;
+      forced-color-adjust: none;
+    }
+
+    .cta:hover {
+      background: ButtonText;
+      color: ButtonFace;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    body { font-size: 1.05rem; }
+    .abstract { margin-left: 0; margin-right: 0; }
+    p, .abstract p, .def { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content" tabindex="-1">
+  <header>
+    <p class="series">Open Assembly Project</p>
+    <h1>AI governance shouldn’t be decided behind closed doors.</h1>
+    <p class="byline">A call for open, auditable, citizen-led oversight of AI systems</p>
+  </header>
+
+  <section class="abstract" aria-label="Abstract">
+    <p><strong>Abstract.</strong> A handful of companies now control our data, our voices, and our digital history. When a user can be permanently banned with no explanation, no human review, and no appeal, the promise of corporate-led safety rings hollow.</p>
+  </section>
+
+  <section aria-labelledby="why-heading">
+    <h2 id="why-heading"><span class="num">1.</span> Why we started this</h2>
+    <p>I was banned from an AI platform after an automated system flagged me for election interference. What I had actually done was ask why the platform was allowing bad actors to engage in election interference. I got no human review and no chance to respond. I lost access to my own conversations and work, with no path to recourse.</p>
+    <p>This shouldn’t happen to anyone. Locking people out of their own work isn’t governance. It’s enclosure.</p>
+  </section>
+
+  <section aria-labelledby="beliefs-heading">
+    <h2 id="beliefs-heading"><span class="num">2.</span> What we believe</h2>
+    <dl>
+      <div class="def">
+        <dt>Open</dt>
+        <dd>Anyone should be able to question, critique, and audit AI systems without fear of being silenced or erased. Safety that depends on opacity isn’t safety.</dd>
+      </div>
+      <div class="def">
+        <dt>Assembly</dt>
+        <dd>Alignment protocols and safety metrics should be debated, reviewed, and verified in public, not decreed by a company.</dd>
+      </div>
+      <div class="def">
+        <dt>Project</dt>
+        <dd>We build. We aren’t a think tank or a PR filter. We are engineers, researchers, and citizens creating local-first data standards and cryptographic records to keep AI accountable.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="building-heading">
+    <h2 id="building-heading"><span class="num">3.</span> What we’re building</h2>
+    <p>A future where users own their conversation history, and where the record of AI governance is public and tamper-evident.</p>
+  </section>
+
+  <section class="participate" aria-labelledby="join-heading">
+    <h2 id="join-heading"><a class="cta" href="#join-note">Join the Assembly</a></h2>
+    <p class="note" id="join-note" tabindex="-1">Sign up for updates, or contribute to the build.</p>
+  </section>
+</main>
+<footer>
+  <p><a href="/llms.txt">Plain-text summary</a> · <a href="/llm.txt">llm.txt</a></p>
+</footer>
+</body>
+</html>
