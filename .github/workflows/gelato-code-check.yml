@@ -1,0 +1,29 @@
+# Gelato's Code check. It runs on every pull request, which is a proposed change to your code,
+# on the main branch, and once a week. It can read your code but can't change anything.
+# Gelato gets the kind of each problem, its file and its line. Never code.
+name: Gelato Code check
+on:
+  pull_request:
+  push:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # proves to Gelato which repository this is, and nothing else
+
+jobs:
+  check:
+    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Both are pinned to a full commit, so neither can change without you.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: BenjaminLopezRodriguez/gelato-code-check@1301ce043a2c5e5be66917907fc3b7872838357a
+        with:
+          app: app_f0a666a21d58b85fda2e8e92
