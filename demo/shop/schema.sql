@@ -6,3 +6,9 @@ create table orders (
   total int not null,
   paid boolean not null default false
 );
+
+create table payments (
+  id int primary key,
+  order_id int not null references orders (id) on delete cascade,
+  amount int not null
+);
