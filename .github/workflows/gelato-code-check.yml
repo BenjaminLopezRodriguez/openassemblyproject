@@ -24,6 +24,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: BenjaminLopezRodriguez/gelato-code-check@6ae38ed228faf19865db953411f0d7c90a8b1bc1
+      - uses: BenjaminLopezRodriguez/gelato-code-check@af332d7a848b354866132306044e11c291722da4
         with:
           app: app_f0a666a21d58b85fda2e8e92
