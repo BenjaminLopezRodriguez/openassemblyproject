@@ -4,5 +4,5 @@ CREATE TABLE customers (
 
 CREATE TABLE orders (
     id INTEGER PRIMARY KEY,
-    customer_id INTEGER NOT NULL REFERENCES customers (id) ON DELETE CASCADE
+    customer_id INTEGER NOT NULL REFERENCES customers (id) ON DELETE RESTRICT
 );
